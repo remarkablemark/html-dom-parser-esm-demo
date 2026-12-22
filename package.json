@@ -1,7 +1,7 @@
 {
   "private": true,
   "dependencies": {
-    "html-dom-parser": "^5.0.8",
+    "html-dom-parser": "^8.1.0",
     "typescript": "^5.3.3"
   }
 }
