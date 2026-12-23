@@ -1,0 +1,26 @@
+name: test
+on: [push, pull_request]
+
+permissions: read-all
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline
+
+      - name: Run ESM demo
+        run: node index.mjs
+
+      - name: Type check
+        run: npx tsc --noEmit
