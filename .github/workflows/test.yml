@@ -22,5 +22,8 @@ jobs:
       - name: Run ESM demo
         run: node index.mjs
 
+      - name: Run tests
+        run: npm test
+
       - name: Type check
         run: npx tsc --noEmit
